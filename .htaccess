@@ -3,11 +3,34 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Interdire l'accès direct à la configuration
-<Files "config.php">
+# Bloquer l'accès aux fichiers sensibles ou cachés (.git, .htaccess, config, guides…)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [F,L]
+<FilesMatch "^(config\.php|.*\.(md|zip|log|bak|sql|ini|sh|json))$">
   Require all denied
-</Files>
+</FilesMatch>
 Options -Indexes
+ServerSignature Off
+
+# Le formulaire n'accepte que POST
+<Files "contact.php">
+  <LimitExcept POST>
+    Require all denied
+  </LimitExcept>
+</Files>
+
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
 
 # Compression
 <IfModule mod_deflate.c>

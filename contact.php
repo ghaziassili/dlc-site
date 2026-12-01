@@ -6,6 +6,9 @@
 define('DLC_APP', true);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store, max-age=0');
+header('X-Robots-Tag: noindex, nofollow');
+header('Referrer-Policy: no-referrer');
 
 $config = require __DIR__ . '/config.php';
 
@@ -24,6 +27,8 @@ $T = [
         'invalid' => 'Certains champs sont invalides : ',
         'fast'    => 'Envoi trop rapide, veuillez réessayer.',
         'rate'    => 'Trop de demandes envoyées. Réessayez dans une heure.',
+        'consent' => 'Veuillez accepter la politique de confidentialité.',
+        'origin'  => 'Requête refusée.',
         'f' => ['name' => 'nom', 'email' => 'email', 'phone' => 'téléphone', 'event_type' => "type d'événement", 'event_date' => 'date', 'message' => 'message'],
         'csub'  => 'Nous avons bien reçu votre demande – Digital Lighting Company',
         'cbody' => "<p>Bonjour %s,</p><p>Merci d'avoir contacté <strong>Digital Lighting Company</strong>. Nous avons bien reçu votre demande et notre équipe vous répondra dans les plus brefs délais.</p><p>Pour toute urgence : <strong>+216 51 111 101</strong></p><p>Cordialement,<br>L'équipe DLC – <em>The Capital of light and magic</em></p>",
@@ -35,6 +40,8 @@ $T = [
         'invalid' => 'Some fields are invalid: ',
         'fast'    => 'Sent too quickly, please try again.',
         'rate'    => 'Too many requests. Please try again in an hour.',
+        'consent' => 'Please accept the privacy policy.',
+        'origin'  => 'Request refused.',
         'f' => ['name' => 'name', 'email' => 'email', 'phone' => 'phone', 'event_type' => 'event type', 'event_date' => 'date', 'message' => 'message'],
         'csub'  => 'We received your request – Digital Lighting Company',
         'cbody' => "<p>Hello %s,</p><p>Thank you for contacting <strong>Digital Lighting Company</strong>. We have received your request and our team will reply as soon as possible.</p><p>For urgent matters: <strong>+216 51 111 101</strong></p><p>Best regards,<br>The DLC team – <em>The Capital of light and magic</em></p>",
@@ -43,6 +50,18 @@ $T = [
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(false, $T['method'], 405);
+}
+
+// --- Sécurité : taille maximale de la requête (20 Ko) ---
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 20000) {
+    respond(false, $T['origin'], 413);
+}
+
+// --- Sécurité : la requête doit venir de ce site (protection CSRF) ---
+$origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
+$host   = $_SERVER['HTTP_HOST'] ?? '';
+if ($origin !== '' && strcasecmp((string)parse_url($origin, PHP_URL_HOST), preg_replace('/:\d+$/', '', $host)) !== 0) {
+    respond(false, $T['origin'], 403);
 }
 
 // --- Anti-spam 1 : champ piège (invisible pour les humains) ---
@@ -79,13 +98,18 @@ if ($eventDate !== '') {
 }
 if ($len($message) < 10 || $len($message) > 5000) $errors[] = 'message';
 
+if (($_POST['consent'] ?? '') !== '1') {
+    respond(false, $T['consent'], 422);
+}
+
 if ($errors) {
     respond(false, $T['invalid'] . implode(', ', array_map(fn($e) => $T['f'][$e], $errors)), 422);
 }
 
 // --- Limite : 5 envois / heure / IP ---
+// Confidentialité : l'IP n'est jamais stockée en clair, seulement une empreinte (hash) temporaire
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-$rateFile = sys_get_temp_dir() . '/dlc_rate_' . md5($ip . __DIR__) . '.json';
+$rateFile = sys_get_temp_dir() . '/dlc_rate_' . hash('sha256', $ip . '|' . __DIR__ . '|' . date('Y-m-d')) . '.json';
 $fp = @fopen($rateFile, 'c+');
 if ($fp && flock($fp, LOCK_EX)) {
     $hits = json_decode(stream_get_contents($fp) ?: '[]', true) ?: [];
@@ -118,7 +142,7 @@ foreach ($rows as $k => $v) {
     $html .= '<tr><th align="left" valign="top" style="background:#f2f5ff;border:1px solid #dde3f5;width:170px">' . $k . '</th>'
            . '<td style="border:1px solid #dde3f5">' . $v . '</td></tr>';
 }
-$html .= '</table><p style="color:#888;font-size:12px">IP : ' . $e($ip) . ' – ' . date('d/m/Y H:i') . '</p></div>';
+$html .= '</table><p style="color:#888;font-size:12px">Reçu le ' . date('d/m/Y H:i') . ' – le visiteur a accepté la politique de confidentialité.</p></div>';
 
 $ok = send_mail($config, $config['to'], 'Nouvelle demande – ' . $name, $html, $email, $name);
 if (!$ok) {

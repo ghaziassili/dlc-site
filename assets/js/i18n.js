@@ -34,12 +34,14 @@ window.DLC_I18N = {
     'f.name': 'Full name *', 'f.email': 'Email *', 'f.phone': 'Phone', 'f.date': 'Event date', 'f.type': 'Event type', 'f.type0': '— Select —',
     'f.t.concert': 'Concert / Show', 'f.t.festival': 'Festival', 'f.t.corporate': 'Corporate event / Conference', 'f.t.launch': 'Product launch', 'f.t.wedding': 'Wedding / Private party', 'f.t.other': 'Other',
     'f.msg': 'Your project (venue, needs…) *', 'f.send': 'Send request',
-    'foot.rights': 'All rights reserved',
+    'foot.rights': 'All rights reserved', 'foot.privacy': 'Privacy policy',
+    'map.load': 'Show the map', 'map.note': 'Loaded from Google Maps, which may set cookies.',
+    'f.consent': 'I agree that my data will be used only to reply to my request, in accordance with the <a href="confidentialite.html#en" target="_blank" rel="noopener">privacy policy</a>. *',
     /* messages JS */
-    'js.sending': 'Sending…', 'js.check': 'Please check the highlighted fields.', 'js.net': 'Network error. Please try again or call +216 51 111 101.', 'js.ok': 'Thank you! Your request has been sent.', 'js.less': 'Show less'
+    'js.consent': 'Please accept the privacy policy to send your request.', 'js.sending': 'Sending…', 'js.check': 'Please check the highlighted fields.', 'js.net': 'Network error. Please try again or call +216 51 111 101.', 'js.ok': 'Thank you! Your request has been sent.', 'js.less': 'Show less'
   },
   fr: {
-    'js.sending': 'Envoi en cours…', 'js.check': 'Veuillez vérifier les champs en rouge.', 'js.net': 'Erreur réseau. Réessayez ou appelez le +216 51 111 101.', 'js.ok': 'Merci ! Votre demande a bien été envoyée.', 'js.less': 'Voir moins'
+    'js.consent': 'Veuillez accepter la politique de confidentialité pour envoyer votre demande.', 'js.sending': 'Envoi en cours…', 'js.check': 'Veuillez vérifier les champs en rouge.', 'js.net': 'Erreur réseau. Réessayez ou appelez le +216 51 111 101.', 'js.ok': 'Merci ! Votre demande a bien été envoyée.', 'js.less': 'Voir moins'
   },
   cats: {
     fr: { concert: 'Concert & festival', corporate: 'Corporate', gala: 'Gala & soirée', auto: 'Lancement auto', mapping: 'Mapping' },

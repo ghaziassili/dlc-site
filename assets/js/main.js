@@ -213,7 +213,7 @@
     current = list;
     const vis = list.slice(0, shown);
     gal.innerHTML = vis.map(([src, cat], i) =>
-      `<figure class="g-item" data-i="${i}"><img src="assets/img/gallery/${src}-t.webp?v=3" alt="DLC – ${I.cats[lang][cat]}" loading="lazy" decoding="async"><span class="g-tag" data-cat="${cat}">${I.cats[lang][cat]}</span></figure>`
+      `<figure class="g-item" data-i="${i}"><img src="assets/img/gallery/${src}-t.webp?v=4" alt="DLC – ${I.cats[lang][cat]}" loading="lazy" decoding="async"><span class="g-tag" data-cat="${cat}">${I.cats[lang][cat]}</span></figure>`
     ).join('');
     $$('.g-item', gal).forEach((el, i) => { el.style.transitionDelay = (i % STEP) * 50 + 'ms'; galObs.observe(el); });
     expanded = shown >= list.length;
@@ -234,7 +234,7 @@
   let li = 0;
   const showLb = i => {
     li = (i + current.length) % current.length;
-    lbImg.src = `assets/img/gallery/${current[li][0]}.webp?v=3`;
+    lbImg.src = `assets/img/gallery/${current[li][0]}.webp?v=4`;
     lbImg.alt = 'DLC – ' + I.cats[lang][current[li][1]];
     lbCount.textContent = `${li + 1} / ${current.length}`;
   };
@@ -273,6 +273,7 @@
       if (!ok) valid = false;
     });
     if (!valid) { status.classList.add('err'); status.textContent = t('js.check'); return; }
+    if (!form.consent.checked) { $('#consentField').classList.add('invalid'); status.classList.add('err'); status.textContent = t('js.consent'); return; }
 
     const label = btn.innerHTML;
     btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> ${t('js.sending')}`;
@@ -288,6 +289,16 @@
       btn.disabled = false; btn.innerHTML = label;
       if (lang === 'en') $('[data-i18n="f.send"]', btn).textContent = I.en['f.send'];
     }
+  });
+
+  form.consent.addEventListener('change', () => $('#consentField').classList.remove('invalid'));
+
+  /* ---------------- Carte (chargée seulement sur demande : pas de cookies Google avant) ---------------- */
+  $('#mapLoad')?.addEventListener('click', () => {
+    const box = $('#map'), f = document.createElement('iframe');
+    f.title = 'Carte DLC Sfax'; f.loading = 'lazy'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = box.dataset.src;
+    box.replaceChildren(f);
   });
 
   /* ---------------- Init ---------------- */
