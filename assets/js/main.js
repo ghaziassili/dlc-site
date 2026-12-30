@@ -7,6 +7,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const small = matchMedia('(max-width: 640px)').matches; // téléphone : version allégée
   const I = window.DLC_I18N;
 
   /* ---------------- Langue ---------------- */
@@ -42,7 +43,7 @@
     document.body.classList.add('ready');
     revealHero();
   };
-  window.addEventListener('load', () => setTimeout(finishLoad, reduce ? 0 : 1400));
+  window.addEventListener('load', () => setTimeout(finishLoad, reduce || small ? 0 : 1400));
   setTimeout(finishLoad, 4500); // sécurité si une ressource tarde
 
   /* ---------------- Navigation ---------------- */
@@ -122,7 +123,7 @@
 
   /* ---------------- Parallaxe ---------------- */
   const vbg = $('.values-bg');
-  if (!reduce && vbg) addEventListener('scroll', () => {
+  if (!reduce && !small && vbg) addEventListener('scroll', () => {
     const r = vbg.parentElement.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) vbg.style.transform = `translateY(${(r.top - innerHeight / 2) * -.12}px) scale(1.1)`;
   }, { passive: true });
@@ -134,7 +135,7 @@
   function size() {
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = W < 700 ? 7 : 12;
+    const n = W < 700 ? 4 : 12;
     beams = Array.from({ length: n }, (_, i) => ({
       x: (i + .5) / n,                       // position de la lyre en haut
       base: Math.PI / 2 + (Math.random() - .5) * .6,
@@ -201,7 +202,7 @@
     ['p33_3','corporate'],['p16_2','concert'],['p17_1','concert'],['p18_1','concert'],['p18_3','concert'],['p21_1','concert'],
     ['p28_2','concert']
   ];
-  const STEP = 12;
+  const STEP = small ? 6 : 12;
   const gal = $('#gallery'), moreBtn = $('#moreBtn');
   let filter = 'all', shown = STEP, expanded = false, current = [];
   const galObs = new IntersectionObserver(es => es.forEach(e => {

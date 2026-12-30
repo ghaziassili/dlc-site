@@ -292,3 +292,79 @@ html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(-
 .legal section+section{margin-top:70px;padding-top:50px;border-top:1px solid var(--line)}
 .legal-top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .legal-top nav{display:flex;gap:16px;font-size:.9rem}
+
+/* ---------- Téléphone : version allégée ---------- */
+@media (max-width:640px){
+  /* éléments décoratifs ou répétés, gardés sur grand écran seulement */
+  .loader,.ticker,.eyebrow,.scroll-hint,.kicker,.about-badge,.about-text p[data-i18n="about.p2"],
+  .value-list,.advantages,.slogan,.contact .ico,.btn i{display:none}
+  body.loading{overflow:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .g-item{opacity:1;transform:none;transition:none}
+
+  .section{padding:52px 0}
+  .section h2{font-size:1.65rem;line-height:1.2;margin-bottom:16px}
+  .section .sub-h{margin-top:40px}
+  .btn-primary,.btn-primary:hover{background:var(--blue);box-shadow:none}
+
+  .hero{min-height:88vh;min-height:88svh}
+  .about-grid{gap:28px}
+  .about-media .tilt img{aspect-ratio:4/3;border-radius:14px}
+  .stats{gap:18px 16px;margin-top:24px}
+  .stat{border:0;padding:0;background:none}
+  .stat strong{font-size:1.7rem;background:none;color:#fff}
+
+  .cards{gap:0;margin-top:8px}
+  .card{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:18px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+  .card:last-child{border-bottom:0}
+  .card:hover{transform:none}
+  .spot::before{display:none}
+  .card-icon{grid-row:1/3;width:44px;height:44px;border-radius:10px;margin:0;box-shadow:none}
+  .card-icon svg{width:24px;height:24px}
+  .card h3{font-size:1.08rem;margin-bottom:2px}
+  .card p{font-size:.9rem;line-height:1.5}
+  .lead{font-size:1rem}
+
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -4vw 18px;padding:0 4vw;gap:8px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;min-height:44px;padding:8px 16px}
+  .filters button.active{box-shadow:none}
+  .gallery{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .g-item{margin:0;border-radius:10px}
+  .g-item img{aspect-ratio:1;object-fit:cover}
+  .g-item .g-tag,.g-item::after{display:none}
+  .center{margin-top:22px}
+
+  /* clients : liste fixe au lieu des bandes qui défilent */
+  .partners .container{margin-bottom:0}
+  .marquee{padding:0 4vw;-webkit-mask:none;mask:none}
+  .marquee .marquee-track{animation:none;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .marquee span{white-space:normal;padding:9px 0;border:0;border-radius:0;background:none;font-size:.88rem;line-height:1.35}
+  .marquee .bis{display:none}
+
+  .team-grid,.team-grid.founders{margin-top:18px}
+  .team-grid.founders{grid-template-columns:repeat(3,1fr);gap:10px}
+  .member .tilt{border:0;border-radius:10px}
+  .member img{aspect-ratio:4/5;object-position:50% 15%}
+  .member figcaption{padding:8px 0 0;line-height:1.3}
+  .member strong{font-size:.92rem}
+  .member span{font-size:.78rem}
+  .team-grid:not(.founders){grid-template-columns:1fr;gap:14px}
+  .team-grid:not(.founders) .member{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+  .team-grid:not(.founders) .member img{aspect-ratio:1}
+  .team-grid:not(.founders) figcaption{padding:0}
+  .team-grid:not(.founders) strong{font-size:1rem}
+  .team-grid:not(.founders) .member span{font-size:.86rem}
+
+  .trophies-grid{gap:20px}
+  .glow-frame{box-shadow:none;border-radius:14px}
+  .contact{background:none}
+  .contact-grid{gap:28px}
+  .info-list{gap:10px;margin:18px 0}
+  .map{height:150px;border-radius:12px}
+  .form{padding:0;gap:14px;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .row2{gap:14px}
+  .field input,.field select,.field textarea{border-radius:10px;font-size:1rem}
+  .footer{padding:32px 0 26px}
+  .footer nav{flex-wrap:wrap;gap:6px 20px}
+}
